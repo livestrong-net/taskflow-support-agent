@@ -1,0 +1,152 @@
+[
+  {
+    "id": "kb_001",
+    "title": "Inviting Team Members to Your Workspace",
+    "category": "account_management",
+    "content": "To invite a team member, go to Settings → Team → Invite. Enter their email address and choose a role: Viewer (read-only), Editor (can create and edit tasks), or Admin (full workspace control). Free plan allows up to 3 members. Pro plan supports up to 25 members. Enterprise has unlimited members. Invitations expire after 7 days. The invited person will receive an email with a link to join your workspace."
+  },
+  {
+    "id": "kb_002",
+    "title": "Free vs Pro vs Enterprise Plans",
+    "category": "billing",
+    "content": "TaskFlow offers three plans. Free: up to 3 members, 5 projects, 100MB storage, basic task boards. Pro ($29/month per workspace): up to 25 members, unlimited projects, 10GB storage, automations, CSV export, priority support. Enterprise ($99/month per workspace): unlimited members, unlimited storage, SSO/SAML, audit logs, dedicated account manager, custom integrations, 99.9% SLA. All plans include Kanban boards, list view, and calendar view. You can upgrade or downgrade at any time from Settings → Billing."
+  },
+  {
+    "id": "kb_003",
+    "title": "Exporting Projects to CSV",
+    "category": "features",
+    "content": "CSV export is available on Pro and Enterprise plans. To export: open the project → click the three-dot menu (⋯) → select 'Export to CSV'. The export includes task name, assignee, status, priority, due date, and description. File downloads immediately to your browser. Maximum export size is 10,000 tasks per file. For larger projects, use date-range filters before exporting. Free plan users can upgrade to Pro to access this feature."
+  },
+  {
+    "id": "kb_004",
+    "title": "Understanding Your TaskFlow Invoice",
+    "category": "billing",
+    "content": "TaskFlow invoices are generated on the 1st of each month. Free plan users are not invoiced. Pro plan ($29/month) and Enterprise plan ($99/month) invoices are sent to the billing email on file. To download a past invoice: Settings → Billing → Invoice History → Download PDF. If your invoice shows an unexpected charge, check for mid-cycle plan upgrades — these are prorated. Refunds for billing errors are processed within 5-7 business days after review."
+  },
+  {
+    "id": "kb_005",
+    "title": "How to Upgrade or Downgrade Your Plan",
+    "category": "billing",
+    "content": "Go to Settings → Billing → Change Plan. When upgrading, you're charged a prorated amount for the remainder of the current billing cycle. When downgrading, the change takes effect at the start of your next billing cycle — you keep access to premium features until then. If you downgrade from Pro to Free and have more than 3 members or 5 projects, you'll need to archive or remove the extras before the downgrade completes."
+  },
+  {
+    "id": "kb_006",
+    "title": "Canceling Your TaskFlow Subscription",
+    "category": "billing",
+    "content": "To cancel: Settings → Billing → Cancel Subscription. After canceling, your workspace stays accessible in read-only mode for 30 days. During this period, you can reactivate at any time without losing data. After 30 days, all data is permanently deleted. You can export your data before canceling via Settings → Data Export. Cancellation takes effect at the end of your current billing cycle — no partial refunds are issued."
+  },
+  {
+    "id": "kb_007",
+    "title": "TaskFlow Refund Policy",
+    "category": "billing",
+    "content": "TaskFlow offers refunds in the following cases: (1) duplicate charges — full refund within 5-7 business days, (2) billing after cancellation — full refund within 5-7 business days, (3) first-time subscribers dissatisfied within 14 days — full refund upon request. Refunds are not available for partial months, plan downgrades, or after the 14-day window. To request a refund, contact support with your billing email and a description of the issue."
+  },
+  {
+    "id": "kb_008",
+    "title": "Creating and Managing Projects",
+    "category": "features",
+    "content": "To create a project: click '+ New Project' in the sidebar. Choose a template (Blank, Sprint Board, Roadmap, Bug Tracker) or start from scratch. Each project has a name, description, and default view (Board, List, or Calendar). Projects can be set to Public (visible to all workspace members) or Private (invite-only). To archive a project, open its settings and click 'Archive'. Archived projects don't count toward your plan's project limit."
+  },
+  {
+    "id": "kb_009",
+    "title": "Using Task Boards (Kanban View)",
+    "category": "features",
+    "content": "Kanban boards display tasks as cards organized into columns. Default columns are 'To Do', 'In Progress', 'Review', and 'Done'. To customize columns, click '+ Add Column' or right-click an existing column to rename or delete it. Drag and drop cards between columns to update status. You can set WIP (Work In Progress) limits on columns to prevent overload. Filters let you view tasks by assignee, priority, due date, or label. All plans include Kanban boards."
+  },
+  {
+    "id": "kb_010",
+    "title": "Setting Up Automations",
+    "category": "features",
+    "content": "Automations are available on Pro and Enterprise plans. Go to Project Settings → Automations → Create Rule. Examples: 'When a task moves to Done, notify the project owner', 'When a task is assigned, set due date to 3 days from now', 'When priority is set to High, move to top of column'. Each project can have up to 20 automation rules on Pro and 50 on Enterprise. Automations run within 30 seconds of the trigger event."
+  },
+  {
+    "id": "kb_011",
+    "title": "Connecting TaskFlow with Slack",
+    "category": "integrations",
+    "content": "To connect Slack: Settings → Integrations → Slack → Connect. Authorize TaskFlow in your Slack workspace. Once connected, you can: receive task notifications in a Slack channel, create tasks from Slack using /taskflow create, and update task status with /taskflow done [task-id]. Each project can be linked to one Slack channel. The integration requires Slack admin approval. Available on Pro and Enterprise plans."
+  },
+  {
+    "id": "kb_012",
+    "title": "Google Calendar Integration",
+    "category": "integrations",
+    "content": "Sync task due dates with Google Calendar. Go to Settings → Integrations → Google Calendar → Connect. Choose which projects to sync — tasks with due dates will appear as all-day events in your calendar. Changes sync bidirectionally every 5 minutes. To disconnect, go to Settings → Integrations → Google Calendar → Disconnect. Available on Pro and Enterprise plans. Note: only tasks assigned to you are synced to your personal calendar."
+  },
+  {
+    "id": "kb_013",
+    "title": "GitHub Integration for Dev Teams",
+    "category": "integrations",
+    "content": "Link GitHub repositories to TaskFlow projects. Settings → Integrations → GitHub → Connect. Features: auto-create tasks from GitHub issues, link pull requests to tasks, update task status when PRs are merged. To link a repo, select the project, click 'Link Repository', and choose from your GitHub repos. Commits mentioning a task ID (e.g., 'Fixes TF-123') auto-link to the task. Available on Pro and Enterprise plans."
+  },
+  {
+    "id": "kb_014",
+    "title": "Zapier Integration Guide",
+    "category": "integrations",
+    "content": "TaskFlow integrates with 5,000+ apps via Zapier. Go to zapier.com, search for TaskFlow, and connect your account using your API key (found in Settings → API). Popular zaps: 'Create TaskFlow task from Gmail email', 'Log completed tasks to Google Sheets', 'Post new tasks to Microsoft Teams'. TaskFlow supports triggers (new task, task completed, task assigned) and actions (create task, update task, add comment). Available on all plans."
+  },
+  {
+    "id": "kb_015",
+    "title": "API Access and Webhooks",
+    "category": "integrations",
+    "content": "TaskFlow offers a REST API for Pro and Enterprise users. Generate an API key at Settings → API → Create Key. Base URL: https://api.taskflow.com/v1. Endpoints: /projects, /tasks, /members. Rate limit: 100 requests/minute (Pro) or 1,000/minute (Enterprise). Webhooks: Settings → API → Webhooks → Add URL. Supported events: task.created, task.updated, task.completed, project.created. All API responses are JSON. Full documentation at docs.taskflow.com/api."
+  },
+  {
+    "id": "kb_016",
+    "title": "Can't Log In to Your Account",
+    "category": "troubleshooting",
+    "content": "If you can't log in: (1) Check that you're using the correct email — TaskFlow accounts are email-specific. (2) Click 'Forgot Password' on the login page to reset your password. The reset link expires in 1 hour. (3) If you use Google or GitHub SSO, click the appropriate social login button instead of entering a password. (4) Clear your browser cookies and try again. (5) If your account was part of an Enterprise workspace and you were removed, you'll see an 'Account Deactivated' message — contact your workspace admin."
+  },
+  {
+    "id": "kb_017",
+    "title": "Tasks Not Syncing Across Devices",
+    "category": "troubleshooting",
+    "content": "TaskFlow syncs in real-time via WebSocket connections. If tasks aren't updating: (1) Check your internet connection. (2) Refresh the page or restart the app. (3) Check the status page at status.taskflow.com for any ongoing incidents. (4) If using the mobile app, ensure you have version 4.2 or later — older versions have known sync issues. (5) VPN or firewall may block WebSocket connections on port 443. Try disabling VPN temporarily. Sync should recover automatically within 60 seconds of reconnection."
+  },
+  {
+    "id": "kb_018",
+    "title": "Email Notifications Not Arriving",
+    "category": "troubleshooting",
+    "content": "If you're not receiving TaskFlow email notifications: (1) Check your spam/junk folder — add notifications@taskflow.com to your contacts. (2) Verify your notification preferences at Settings → Notifications. You can toggle notifications for task assignments, mentions, due dates, and status changes independently. (3) Email notifications are batched — if multiple events occur within 5 minutes, they're combined into one email. (4) Some email providers (especially corporate ones) may block bulk senders. Contact your IT admin to whitelist taskflow.com."
+  },
+  {
+    "id": "kb_019",
+    "title": "File Upload Errors",
+    "category": "troubleshooting",
+    "content": "TaskFlow supports file attachments on tasks. Maximum file size: 25MB (Pro) or 100MB (Enterprise). Free plan does not support file uploads. Supported formats: images, PDFs, documents, spreadsheets, and ZIP files. If you get an upload error: (1) Check that the file is under the size limit. (2) Ensure you have storage space remaining (visible in Settings → Storage). (3) Rename the file to remove special characters. (4) Try a different browser. (5) If uploading multiple files, upload one at a time. Files are scanned for malware — this may take up to 10 seconds."
+  },
+  {
+    "id": "kb_020",
+    "title": "Slow Performance and Loading Issues",
+    "category": "troubleshooting",
+    "content": "If TaskFlow is loading slowly: (1) Check status.taskflow.com for any ongoing performance issues. (2) Clear your browser cache and disable browser extensions. (3) Projects with 1,000+ tasks may load slowly — use filters to reduce the visible task count. (4) The mobile app uses local caching — force-close and reopen to refresh the cache. (5) Enterprise users with large workspaces (100+ members) should contact their account manager for performance optimization. TaskFlow targets sub-2-second page loads for projects with fewer than 500 tasks."
+  },
+  {
+    "id": "kb_021",
+    "title": "Changing Your Email or Password",
+    "category": "account_management",
+    "content": "To change your email: Settings → Account → Email → Change. You'll receive a verification email at your new address — click the link within 24 hours to confirm. Your old email remains active until you verify the new one. To change your password: Settings → Account → Password → Change. You'll need to enter your current password first. Passwords must be at least 10 characters with one uppercase, one lowercase, and one number. If you use SSO (Google/GitHub), you cannot set a separate TaskFlow password."
+  },
+  {
+    "id": "kb_022",
+    "title": "Enabling Two-Factor Authentication",
+    "category": "account_management",
+    "content": "Two-factor authentication (2FA) adds a second layer of security to your account. Go to Settings → Account → Security → Enable 2FA. TaskFlow supports authenticator apps (Google Authenticator, Authy, 1Password). Scan the QR code with your authenticator app, then enter the 6-digit code to confirm. You'll receive 8 backup codes — store these safely. Enterprise admins can enforce 2FA for all workspace members via Settings → Security Policies. SMS-based 2FA is not supported."
+  },
+  {
+    "id": "kb_023",
+    "title": "Managing Team Permissions and Roles",
+    "category": "account_management",
+    "content": "TaskFlow has three workspace roles: Viewer (can view tasks but not edit), Editor (can create, edit, and complete tasks), and Admin (full workspace control including billing, integrations, and member management). To change a member's role: Settings → Team → click the member → Change Role. Only Admins can change roles. Project-level permissions can further restrict access: a project owner can limit who can view or edit their specific project, regardless of workspace role."
+  },
+  {
+    "id": "kb_024",
+    "title": "Deleting Your Account",
+    "category": "account_management",
+    "content": "To delete your account: Settings → Account → Delete Account. This action is permanent and cannot be undone. Before deleting: (1) Transfer ownership of any workspaces you own to another admin. (2) Export your data via Settings → Data Export. (3) Cancel any active subscriptions. Account deletion removes all your personal data, comments, and task assignments within 30 days per our privacy policy. If you're the sole admin of a workspace, you must either add another admin or delete the workspace first."
+  },
+  {
+    "id": "kb_025",
+    "title": "Data Export and GDPR Compliance",
+    "category": "account_management",
+    "content": "TaskFlow is GDPR compliant. To export all your data: Settings → Data Export → Request Export. Your export will be ready within 24 hours and includes tasks, projects, comments, attachments, and account information in JSON format. The download link expires after 7 days. To request data deletion under GDPR Article 17, email privacy@taskflow.com with your account email. Deletion requests are processed within 30 days. Enterprise customers can configure data residency (US or EU) during workspace setup."
+  }
+]

@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      - DB_PATH=/app/storage/taskflow.db
+      - LOG_LEVEL=${LOG_LEVEL:-INFO}
+    volumes:
+      - db_data:/app/storage
+      - session_data:/app/sessions
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  session_data:
