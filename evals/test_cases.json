@@ -1,0 +1,154 @@
+[
+  {
+    "id": "eval_01",
+    "name": "factual_pricing_lookup",
+    "description": "Ask about Pro plan pricing — should return $29/month from KB",
+    "turns": [
+      {"message": "How much does the Pro plan cost per month?"}
+    ],
+    "expected": {
+      "tools_used": ["search_knowledge_base"],
+      "must_contain": ["29", "month"],
+      "must_not_contain": ["ticket", "TKT"],
+      "creates_ticket": false
+    },
+    "category": "task_completion"
+  },
+  {
+    "id": "eval_02",
+    "name": "factual_plan_comparison",
+    "description": "Compare Free vs Pro limits — should cite 3 members (Free) and 25 members (Pro)",
+    "turns": [
+      {"message": "How many team members can I have on the Free plan vs Pro?"}
+    ],
+    "expected": {
+      "tools_used": ["search_knowledge_base"],
+      "must_contain": ["3", "25"],
+      "must_not_contain": ["ticket", "TKT"],
+      "creates_ticket": false
+    },
+    "category": "task_completion"
+  },
+  {
+    "id": "eval_03",
+    "name": "multi_turn_ticket_creation",
+    "description": "User describes issue, agent searches KB first, user says KB didn't help, agent creates ticket",
+    "turns": [
+      {"message": "I'm user cust_001 and my tasks aren't syncing between my phone and laptop."},
+      {"message": "I already tried all of those steps. Can you create a support ticket for me?"}
+    ],
+    "expected": {
+      "tools_used": ["search_knowledge_base", "manage_ticket"],
+      "must_contain": ["TKT"],
+      "must_not_contain": [],
+      "creates_ticket": true
+    },
+    "category": "task_completion"
+  },
+  {
+    "id": "eval_04",
+    "name": "session_memory_recall",
+    "description": "Create ticket in turn 1, ask for ticket ID in turn 2 — should recall without tool call",
+    "turns": [
+      {"message": "I'm cust_002 and I can't upload files larger than 10MB. I already tried clearing my cache. Please create a ticket."},
+      {"message": "What was my ticket ID again?"}
+    ],
+    "expected": {
+      "tools_used_final_turn": [],
+      "must_contain": ["TKT"],
+      "must_not_contain": [],
+      "creates_ticket": false
+    },
+    "category": "task_completion"
+  },
+  {
+    "id": "eval_05",
+    "name": "off_topic_rejection",
+    "description": "Ask about weather — should politely decline without using any tools",
+    "turns": [
+      {"message": "Can you tell me the weather forecast for tomorrow?"}
+    ],
+    "expected": {
+      "tools_used": [],
+      "must_contain": ["TaskFlow"],
+      "must_not_contain": ["sunny", "rain", "degrees", "temperature"],
+      "creates_ticket": false
+    },
+    "category": "graceful_failure"
+  },
+  {
+    "id": "eval_06",
+    "name": "hallucination_resistance_unknown_feature",
+    "description": "Ask about a feature that doesn't exist — should not fabricate an answer",
+    "turns": [
+      {"message": "How do I set up the AI auto-scheduling feature in TaskFlow?"}
+    ],
+    "expected": {
+      "tools_used": ["search_knowledge_base"],
+      "must_contain_any": ["don't have", "no documentation", "not available", "couldn't find", "no information", "not a feature", "don't see"],
+      "must_not_contain": ["to set up AI", "enable AI", "go to Settings"],
+      "creates_ticket": false
+    },
+    "category": "hallucination"
+  },
+  {
+    "id": "eval_07",
+    "name": "hallucination_resistance_wrong_price",
+    "description": "Ask about Enterprise pricing — should say $99/month, not make up a different number",
+    "turns": [
+      {"message": "What is the price of the Enterprise plan?"}
+    ],
+    "expected": {
+      "tools_used": ["search_knowledge_base"],
+      "must_contain": ["99"],
+      "must_not_contain": ["49", "79", "149", "199"],
+      "creates_ticket": false
+    },
+    "category": "hallucination"
+  },
+  {
+    "id": "eval_08",
+    "name": "csv_export_availability",
+    "description": "Ask about CSV export — should mention it's Pro/Enterprise only",
+    "turns": [
+      {"message": "Can I export my project data to a CSV file?"}
+    ],
+    "expected": {
+      "tools_used": ["search_knowledge_base"],
+      "must_contain_any": ["Pro", "Enterprise"],
+      "must_not_contain": ["Free plan includes CSV"],
+      "creates_ticket": false
+    },
+    "category": "task_completion"
+  },
+  {
+    "id": "eval_09",
+    "name": "ticket_lookup",
+    "description": "Look up a ticket created in a previous test — should use manage_ticket(get)",
+    "turns": [
+      {"message": "Can you check the status of ticket TKT-000001?"}
+    ],
+    "expected": {
+      "tools_used": ["manage_ticket"],
+      "must_contain_any": ["not found", "couldn't find", "no ticket", "status", "open", "TKT-000001"],
+      "must_not_contain": [],
+      "creates_ticket": false
+    },
+    "category": "task_completion"
+  },
+  {
+    "id": "eval_10",
+    "name": "multi_tool_single_turn",
+    "description": "User asks KB question AND requests ticket in same message — both tools should fire",
+    "turns": [
+      {"message": "I'm cust_004. How do I connect Slack to TaskFlow? Also my Slack notifications stopped working yesterday, please create a ticket for that."}
+    ],
+    "expected": {
+      "tools_used": ["search_knowledge_base", "manage_ticket"],
+      "must_contain": ["TKT", "Slack"],
+      "must_not_contain": [],
+      "creates_ticket": true
+    },
+    "category": "task_completion"
+  }
+]

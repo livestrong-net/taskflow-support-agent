@@ -77,7 +77,7 @@ graph TB
 ## Prerequisites
 
 - Docker + Docker Compose
-- API key: [MeshAPI](https://meshapi.ai) (provides Claude 3.7 Sonnet access)
+- API key: [MeshAPI](https://meshapi.ai) — a unified LLM proxy that provides access to Claude, GPT-4o, and other models via the standard OpenAI SDK interface. Sign up at [meshapi.ai](https://meshapi.ai) to get a key.
 
 ## Quickstart
 
@@ -87,6 +87,8 @@ git clone https://github.com/livestrong-net/taskflow-support-agent.git
 cd taskflow-support-agent
 cp .env.example .env
 # Edit .env — set MESH_API_KEY
+# (Optional) If Anthropic upstream is unavailable, switch model:
+#   LLM_MODEL=openai/gpt-4o
 
 # 2. Start the stack
 docker compose up

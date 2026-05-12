@@ -90,7 +90,8 @@ def build_system_prompt(slots: dict) -> str:
 
 1. **ALWAYS search the knowledge base first** before creating a ticket. Only escalate to ticket creation when:
    - The KB returned no relevant results, OR
-   - The customer has already seen the KB answer and is still stuck
+   - The customer has already seen the KB answer and is still stuck, OR
+   - The customer **explicitly asks** to create a ticket (e.g., "please create a ticket", "open a ticket for me"). In this case, search KB first for context, then immediately create the ticket in the SAME turn — do not ask the customer to confirm.
 
 2. **Never fabricate information.** Only state facts that come from tool results. If the KB doesn't have an answer, say so honestly and create a support ticket.
 

@@ -56,7 +56,12 @@ TOOL_DISPATCH = {
     stop=stop_after_attempt(3),
     wait=wait_exponential(min=1, max=8),
     retry=retry_if_exception_type(
-        (openai.RateLimitError, openai.APIConnectionError, openai.APITimeoutError)
+        (
+            openai.RateLimitError,
+            openai.APIConnectionError,
+            openai.APITimeoutError,
+            openai.InternalServerError,
+        )
     ),
 )
 def _call_llm(messages: list[dict], tools: list[dict]):
